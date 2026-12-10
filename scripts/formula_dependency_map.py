@@ -15,8 +15,11 @@ The script finds account references in each formula, then reports:
   - accounts referenced in formulas that do not exist in the list
   - the most connected accounts (where a change has the widest effect)
 
-Reference pattern: by default it looks for tokens such as ACCT.Code and
-ASSUM.Code. Adjust REF_PATTERN if your model uses other prefixes.
+Reference pattern: Adaptive formulas reference accounts as ACCT.Code,
+cube and modeled accounts as ACCT.Sheet_Prefix.Code, and global assumptions
+as ASSUM.Code (see "Reference: Formula Syntax for Account References and
+Modifiers" in the Adaptive Planning documentation). ACCT.this (the current
+account) and ROW references (modeled sheet columns) are ignored here.
 
 Run:  python formula_dependency_map.py            (uses sample_data/formulas.csv)
       python formula_dependency_map.py my_formulas.csv
@@ -29,7 +32,8 @@ from collections import defaultdict
 import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-REF_PATTERN = re.compile(r"\b(?:ACCT|ASSUM)\.([A-Za-z0-9_]+)")
+REF_PATTERN = re.compile(r"\b(?:ACCT|ASSUM)\.([A-Za-z0-9_]+(?:\.[A-Za-z0-9_]+)*)", re.IGNORECASE)
+SKIP = {"this"}
 
 SAMPLE = """Account_Code,Account_Type,Formula
 Headcount,Metric,
@@ -45,6 +49,8 @@ Commission,Calculated,ACCT.Revenue * ASSUM.Commission_Rate
 Bonus_Pool,Calculated,ACCT.Operating_Income * 0.05
 Operating_Income,Calculated,ACCT.Revenue - ACCT.Personnel_Cost - ACCT.Commission - ACCT.Bonus_Pool
 Old_Allocation,Calculated,ACCT.Personnel_Cost * 0.1
+Personnel.Headcount,Modeled,
+Recruiting_Cost,Calculated,ACCT.Personnel.Headcount[time=this-1] * 5000 + ACCT.this[time=this-1] * 0
 """
 
 
@@ -58,7 +64,8 @@ def load(path):
 
 
 def build_graph(df):
-    deps = {r.Account_Code: sorted(set(REF_PATTERN.findall(str(r.Formula)))) for r in df.itertuples()}
+    deps = {r.Account_Code: sorted({m for m in REF_PATTERN.findall(str(r.Formula)) if m.lower() not in SKIP})
+            for r in df.itertuples()}
     users = defaultdict(set)
     for acct, refs in deps.items():
         for ref in refs:
