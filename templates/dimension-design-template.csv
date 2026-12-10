@@ -1,0 +1,5 @@
+Dimension,Purpose,Planned_or_Reported,Source_System,Source_Field,Owner,Values_Count_Estimate,Load_Frequency,Notes
+Product,Revenue and margin by product,Planned,ERP,Product line,FP&A,40,Monthly,Plan at product line not SKU
+Region,Revenue by sales region,Planned,CRM,Territory,Sales Ops,12,Monthly,
+Project,Capex and project cost,Planned,ERP,Project ID,PMO,150,Weekly,Close finished projects each quarter
+Channel,Revenue by channel,Reported,ERP,Customer type,FP&A,5,Monthly,

@@ -1,0 +1,6 @@
+Level_Code,Level_Name,Parent_Level,Level_Type,Currency,Budget_Owner,Approver,Is_Elimination,Source_Cost_Center,Notes
+TOTAL,Total Company,,Rollup,USD,CFO,CFO,No,,
+NA,North America,TOTAL,Rollup,USD,VP Finance NA,CFO,No,,
+NA-SALES,NA Sales,NA,Plannable,USD,Sales Director,VP Finance NA,No,100,
+NA-ENG,NA Engineering,NA,Plannable,USD,Engineering Head,VP Finance NA,No,200,
+ELIM,Eliminations,TOTAL,Elimination,USD,Group Controller,CFO,Yes,,Intercompany only
