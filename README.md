@@ -2,8 +2,6 @@
 
 Checklists, templates, methods and Python scripts for designing, building, validating and supporting Workday Adaptive Planning models. Written from implementation and support work on FP&A, workforce planning and integration.
 
-By Krishna Singh, Solution Architect in ERP, EPM and FP&A.
-
 ## What is inside
 
 ### Checklists
