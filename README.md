@@ -44,4 +44,5 @@ To use your own exports, see the column list at the top of each script.
 - [finance-data-architecture](https://github.com/krishnafitech/finance-data-architecture)
 
 ## License
-MIT
+
+MIT. Copyright (c) 2026 Krishna Singh. You may use, change and share this code if you keep the copyright notice. See [LICENSE](LICENSE).
